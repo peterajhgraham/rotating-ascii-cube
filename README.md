@@ -9,7 +9,7 @@ https://github.com/user-attachments/assets/06601427-6c2b-435b-ba5b-ded2195fc7b9
 ## Directory Structure
 
 ```
-ASCII_Rotating_Cube/
+rotating-ascii-cube/
 ├── rotating_cube.cpp
 ├── LICENSE
 ├── README.md
@@ -24,21 +24,14 @@ ASCII_Rotating_Cube/
 
 ## Usage
 
-1. **Clone**:
-   ```
-   git clone https://github.com/peterajhgraham/Rotating_ASCII_Cube.git
-   cd Rotating_ASCII_Cube
-   ```
+```sh
+git clone https://github.com/peterajhgraham/rotating-ascii-cube.git
+cd rotating-ascii-cube
+c++ -O2 -o rotating_cube rotating_cube.cpp
+./rotating_cube
+```
 
-3. **Compile**:
-   ```
-   g++ -o rotating_cube rotating_cube.cpp -lm
-   ```
-
-4. **Run**:
-   ```
-   ./rotating_cube
-   ```
+Press Ctrl+C to stop the animation.
 
 ## Customization
 
