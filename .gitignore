@@ -34,3 +34,4 @@ rotating_cube
 *.exe
 *.out
 *.app
+.DS_Store
