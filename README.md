@@ -1,47 +1,57 @@
 # Rotating ASCII Cube
 
-Real-time 3D ASCII renderer in C++ with rotation matrix math, z-buffering, and projection in ~150 lines.
-
-A terminal program that spins a cube by composing X and Y rotation matrices each frame - `(y, z) -> (y*cosA - z*sinA, y*sinA + z*cosA)` and the Y equivalent - then projects the rotated vertices onto the screen with a perspective divide: `x' = K*x/(z+d)`, `y' = K*y/(z+d)`. Edges are rasterized with Bresenham's line algorithm. A per-pixel z-buffer keyed on `1/(z+d)` ensures nearer edges overwrite farther ones, giving correct occlusion.
+A cube, spinning in your terminal, drawn with nothing but `#`.
 
 https://github.com/user-attachments/assets/06601427-6c2b-435b-ba5b-ded2195fc7b9
 
-## Directory Structure
+There is no graphics library here. It is 120 lines of C++ and a little
+trigonometry.
 
-```
-rotating-ascii-cube/
-├── rotating_cube.cpp
-├── LICENSE
-├── README.md
-└── .gitignore
-```
+## Run it
 
-## Prerequisites
-
-* **C++ Compiler**
-
-* **Terminal** (Unix-like systems recommended)
-
-## Usage
-
-```sh
+```bash
 git clone https://github.com/peterajhgraham/rotating-ascii-cube.git
 cd rotating-ascii-cube
 c++ -O2 -o rotating_cube rotating_cube.cpp
 ./rotating_cube
 ```
 
-Press Ctrl+C to stop the animation.
+It needs macOS or Linux, and a terminal window at least 160 characters wide and 45
+lines tall. Make the text smaller if the cube looks scrambled. **Ctrl+C** stops it.
 
-## Customization
+## How to fake three dimensions
 
-* **Rotation Speed:** You can modify the rotation speed by changing the values of `A += 0.02f;` and `B += 0.015f;` in the `rotating_cube.cpp` file
-   * Increase/decrease the values of A & B proportionately to avoid an uneven and distorted cube
+Every frame, for each of the cube's twelve edges:
 
-* **Cube Size:** Adjust the cube size by modifying the `cubeSize` variable
+**1. Spin it.** Rotate both ends of the edge, first around the X axis, then around Y.
 
-## Notes
+```
+y' = y·cos A − z·sin A          x' = x·cos B + z·sin B
+z' = y·sin A + z·cos A          z' = −x·sin B + z·cos B
+```
 
-* Best viewed in a terminal with at least 160x44 characters
+**2. Flatten it.** Divide by distance, so far corners move toward the middle. This one
+division is all that perspective is.
 
-* The code uses the Bresenham's line algorithm for drawing lines between the cube's vertices
+```
+screen x = K·x / (z + distance)        screen y = K·y / (z + distance)
+```
+
+**3. Draw it.** Bresenham's algorithm picks which characters lie on the line between
+the two ends, using only whole numbers.
+
+Then turn both angles a little further, move the cursor back to the top left, and
+print again. Your eye does the rest.
+
+## Make it yours
+
+All of these are in `rotating_cube.cpp`:
+
+| Change | To get |
+|---|---|
+| `cubeSize` | A bigger or smaller cube |
+| `A += 0.02f` and `B += 0.015f` | A faster, slower or differently tilted spin |
+| `usleep(8000)` | A different frame rate |
+| The `'#'` in each `renderLine` call | Edges drawn with other characters |
+
+MIT License.
